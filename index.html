@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spule mit Eisenkern · ET2 · Woche 06</title>
+<link rel="stylesheet" href="style.css">
+<header><img src="FTS_logo.png" alt="Feintechnikschule"><div><small>ET2 · WOCHE 06</small><strong>Was verändert ein Eisenkern?</strong></div><button id="beam">Beameransicht</button><button id="full">Vollbild</button><a class="qr-link" href="https://pirminheld.github.io/ET2_Spule_mit_Eisenkern_Magnetisierung_Permeabilitaet/" target="_blank" rel="noopener" title="Online-Vorführseite öffnen"><img src="qr-homepage.png" alt="QR-Code zur Online-Vorführseite"><span>Online öffnen</span></a></header>
+<nav aria-label="Ansichten"><button data-tab="0">1 · Magnetisierung</button><button data-tab="1">2 · Luft und Eisen</button><button data-tab="2">3 · Wärme und Wirkungsgrad</button></nav>
+<main>
+<section id="p0">
+<div class="heading"><small>GLEICHE SPULE. GLEICHER STROM.</small><h1>Wie wird das Magnetfeld stärker?</h1><p>Ein elektromagnetischer Greifer soll Stahlteile besser halten.</p></div>
+<div class="grid"><article>
+<div class="switch"><button id="air">Luftspule</button><button id="iron">Eisenkern einsetzen</button></div>
+<svg id="coil" viewBox="0 0 680 280" role="img" aria-label="Durchgehende Spulenwicklung mit einsetzbarem Eisenkern">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1670ac"/></marker></defs>
+<rect id="core" x="100" y="85" width="480" height="105" rx="8" fill="#d5dedf" stroke="#748a8c"/>
+<g id="field" stroke="#1670ac" stroke-width="4" marker-end="url(#arrow)"></g>
+<path id="wire" fill="none" stroke="#b66b24" stroke-width="5" stroke-linejoin="round"/>
+<text x="340" y="255" text-anchor="middle" id="coilLabel">Luftspule · Strom fließt</text>
+</svg>
+<div class="quantities"><span><b>N</b> = 500 Windungen</span><span><b class="symbol">I</b> = 0,40 A</span><span><b>Θ</b> = 200 A</span></div>
+<p class="caption">Die blauen Pfeile zeigen die Feldrichtung. Ihre Anzahl ist kein Messwert.</p>
+</article><article class="explain">
+<h2 id="stateTitle">Die Spule erzeugt das äußere Magnetfeld.</h2>
+<p id="stateText">Die Durchflutung hängt von Windungszahl und Stromstärke ab: Θ = N · I.</p>
+<button id="domainsButton">Was passiert im Eisen?</button>
+<div id="domainsPanel" hidden>
+<div class="domainTitles"><span>Vorher: entmagnetisiert</span><span>Im Spulenfeld</span></div>
+<svg id="domains" viewBox="0 0 520 155" role="img" aria-label="Magnetische Bereiche vor und nach der Magnetisierung"></svg>
+<p class="answer">Magnetische Bereiche richten sich zunehmend in Feldrichtung aus. Das magnetisierte Eisen trägt zum Gesamtfeld bei.</p>
+<p class="caption">Vereinfachtes Modell: Bereichsgrenzen verschieben sich, Magnetisierungen drehen sich. Es entstehen keine zusätzlichen „Elementarmagnete“.</p>
+</div>
+</article></div>
+</section>
+<section id="p1" hidden>
+<div class="heading"><small>VERGLEICH BEI VORGEGEBENEM GLEICHEM H</small><h1>Gleiche Feldstärke – andere Flussdichte.</h1><p>Der Werkstoff beeinflusst, welche Flussdichte B entsteht.</p></div>
+<div class="switch"><button data-case="0">Beispiel: H = 100 A/m</button><button data-case="1">Aufgabe: H = 400 A/m</button></div>
+<div class="grid">
+<article><h2>Luft</h2><p class="big">μᵣ ≈ 1</p><p class="given"></p><div class="bartrack"><div id="airBar" class="bar"></div></div><p class="result" id="airResult" hidden></p></article>
+<article><h2>Eisen</h2><p class="big" id="mur"></p><p class="given"></p><div class="bartrack"><div id="ironBar" class="bar iron"></div></div><p class="result" id="ironResult" hidden></p></article>
+</div>
+<p class="caption">Balken nach dem Aufdecken: gemeinsame Skala. Der Luftbalken ist deshalb sehr schmal.</p>
+<div class="switch"><button id="revealB">Flussdichten aufdecken</button><button id="revealFormula">Rechenweg zeigen</button></div>
+<div id="formula" class="answer" hidden></div>
+<p class="note">μᵣ gilt hier für den angegebenen Arbeitspunkt. Es ist keine feste Konstante für jedes Eisen und jede Feldstärke. Bei einer realen offenen Spule ist H mit und ohne Kern nicht automatisch gleich; hier ist H ausdrücklich vorgegeben.</p>
+</section>
+<section id="p2" hidden>
+<div class="heading"><small>TRANSFER · OPTIONAL ZUR STUNDE</small><h1>Ohne Eisen keine Verluste?</h1><p>Die Luft hat keine Eisenverluste. Die Kupferwicklung kann trotzdem warm werden.</p></div>
+<div class="switch"><button id="copperButton">1 · Wicklung betrachten</button><button id="coreButton">2 · Eisenkern betrachten</button><button id="balanceButton">3 · Gesamtbilanz betrachten</button></div>
+<div class="grid">
+<article><h2>Kupferwicklung</h2>
+<svg viewBox="0 0 480 180" role="img" aria-label="Kupferdraht mit aufsteigenden Wärmepfeilen">
+<path d="M30 120H75 Q90 35 105 120 T135 120 T165 120 T195 120 T225 120 T255 120 T285 120 T315 120 T345 120 T375 120 H450" fill="none" stroke="#b66b24" stroke-width="8" transform="translate(0 10) scale(1 .75)"/>
+<g id="copperHeat" class="heat" visibility="hidden" stroke="#c14d34" fill="none" stroke-width="4"><path d="M130 65Q110 50 130 35T130 5M120 18L130 5L140 18"/><path d="M240 65Q220 50 240 35T240 5M230 18L240 5L250 18"/><path d="M350 65Q330 50 350 35T350 5M340 18L350 5L360 18"/></g>
+<text x="240" y="165" text-anchor="middle">Strom + Drahtwiderstand → Wärme</text></svg>
+<div id="copperText" hidden><div class="switch"><button id="normalCurrent">Strom I</button><button id="doubleCurrent">Doppelter Strom 2I</button></div><div class="lossTrack"><div id="cuLoss"></div></div><p id="cuLabel">Kupferverluste: 1-fach</p><p class="caption">Gemeinsame Skala: voller Balken = vierfache Verlustleistung.</p><p class="answer">Pᵥ,Cu = I² · R<br>Diese Wärme entsteht auch ohne Eisenkern.</p></div></article>
+<article><h2>Eisenkern bei Wechselstrom</h2>
+<svg viewBox="0 0 480 180" role="img" aria-label="Magnetisierung im Eisen und schematische Wirbelströme">
+<rect x="20" y="15" width="440" height="125" rx="12" fill="#dbe5e5"/>
+<g id="magFlip" stroke="#187e71" stroke-width="6" fill="none"><path d="M55 55H120M107 43L120 55L107 67M180 55H245M232 43L245 55L232 67M305 55H370M357 43L370 55L357 67"/></g>
+<g id="eddy" fill="none" stroke="#c14d34" stroke-width="3"><path d="M140 105a27 19 0 1 1-5-13M122 93L135 92L132 80M280 105a27 19 0 1 1-5-13M262 93L275 92L272 80M420 105a27 19 0 1 1-5-13M402 93L415 92L412 80"/></g>
+<text x="240" y="168" text-anchor="middle">Grün: Magnetisierung · Rot: Wirbelströme</text></svg>
+<div id="coreText" hidden><button id="flipField">Feldrichtung wechseln ⇄</button><p class="caption">Langsam vorgeführt; bei 50 Hz wiederholt sich eine volle Periode 50-mal pro Sekunde. Pfeile und Stromschleifen sind schematisch.</p><p class="answer">Ummagnetisierung + Wirbelströme → Wärme im Kern.</p><p>Der Kern führt zugleich den Fluss und verbessert die magnetische Kopplung.</p></div></article>
+</div>
+<div id="balance" hidden><h2 class="balanceTitle">Wohin geht die zugeführte Leistung?</h2>
+<div class="energyFlow"><div class="energyInput">Elektrische Leistung hinein<br><strong>P<sub>zu</sub></strong></div><div class="flowArrow">→</div><div class="energyOutputs"><div class="useful">→ Nutzleistung am Ausgang · P<sub>ab</sub></div><div class="waste">↘ Wärme in der Wicklung</div><div class="waste">↘ Wärme im Eisenkern</div></div></div>
+<p class="caption">Schematische Leistungsbilanz eines Trafos; Flächen und Pfeilbreiten stellen keine Zahlenwerte dar. Weitere Verluste sind hier vernachlässigt.</p>
+<div class="answer"><strong>Weniger Gesamtverluste → höherer Wirkungsgrad.</strong><p>η = P<sub>ab</sub> / (P<sub>ab</sub> + P<sub>Verlust</sub>)</p></div>
+<details><summary>Warum den Eisenkern dann nicht einfach weglassen?</summary><p>Beim gleichen 50-Hz-Trafo sinkt ohne Kern die Induktivität. Bei unveränderter Spannung und Frequenz kann der Strom stark steigen – und damit die Kupferverluste. Wegfallende Eisenverluste allein garantieren deshalb keinen höheren Wirkungsgrad.</p><p>Schlechtere Kopplung ist nicht gleich Wärmeverlust: Streufluss wird nicht vollständig in Wärme umgesetzt. Speziell ausgelegte Luftspulen können bei hohen Frequenzen sinnvoll sein.</p></details></div>
+<p class="caption">Qualitative Erklärung, keine Wirkungsgrad-Simulation. Einen Netztrafo nicht versuchsweise ohne Kern betreiben.</p>
+</section>
+</main>
+<footer><button id="prev">← Zurück</button><span id="counter"></span><button id="next">Weiter →</button><button id="reset">Ansicht zurücksetzen</button><a href="impressum.html">Impressum</a></footer>
+<script src="app.js"></script>
+</html>
+
